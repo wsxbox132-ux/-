@@ -3423,97 +3423,16 @@ async def on_message(message: discord.Message):
     mencao_pura = mention_ok and len(_sem_mencao) == 0
     tem_nome    = "aeon" in content or "celestia" in content or "kitsura" in content
 
-    # Frases que ativam o bot mesmo sem mencionar "aeon" ou "celestia"
-    _GATILHOS_SEM_NOME = [
-        # saudações (bom dia/tarde/noite SÓ ativam se tiver o nome deles na msg)
-        "oi gatos", "oi gatinhos", "olá gatos", "ola gatos",
-        "ei gatos", "ei gatinhos", "hey gatos",
-        # oi genérico e gírias de cumprimento (apenas strings seguras como substring)
-        "eae", "e aí", "e ai", "salve",
-        # check-in
-        "como vocês estão", "como voces estao", "como vocês tão", "como voces tao",
-        "tudo bem com vocês", "tudo bem com voces",
-        "tudo bom com vocês", "tudo bom com voces",
-        "vocês estão bem", "voces estao bem", "vocês tão bem", "voces tao bem",
-        "como tão os gatos", "como tão os gatinhos",
-        "vc esta bem", "vc está bem", "voces estao", "vocês estão",
-        "estão bem", "estao bem",
-        # ânimo / apoio emocional
-        "tô desanimado", "to desanimado", "tô desanimada", "to desanimada",
-        "sem ânimo", "sem animo", "preciso de ânimo", "preciso de animo",
-        "me anima", "me anime", "não tô animado", "nao to animado",
-        "não tô animada", "nao to animada",
-        "preciso de ajuda", "me ajuda", "me ajudem", "podem me ajudar",
-        "preciso de apoio", "precisando de apoio",
-        "socorro", "me salva", "help me", "acuda",
-        "tô triste", "to triste", "tô mal", "to mal",
-        "tô pra baixo", "to pra baixo", "tô chateado", "to chateado",
-        "tô chateada", "to chateada",
-        "tô bravo", "to bravo", "tô brava", "to brava",
-        "que raiva", "raiva de tudo", "odeio tudo",
-        "tô irritado", "to irritado", "tô irritada", "to irritada",
-        "nervoso", "nervosa", "tô nervoso", "tô nervosa",
-        "ansioso", "ansiosa", "tô ansioso", "tô ansiosa",
-        "preocupado", "preocupada",
-        "tô sobrecarregado", "to sobrecarregado", "tô sobrecarregada",
-        "não aguento mais", "nao aguento mais", "cansei de tudo",
-        "tô no limite", "to no limite", "tô esgotado", "to esgotado",
-        "tô esgotada", "to esgotada", "vida difícil", "tá difícil demais",
-        "ta difícil demais",
-        # estados emocionais positivos
-        "tô feliz", "to feliz", "muito feliz", "animado", "animada",
-        "tô animado", "tô animada", "empolgado", "empolgada",
-        "consegui", "conseguiiiii", "passei", "aprovei", "fiz isso",
-        "consegui fazer", "terminei", "venci", "ganhei",
-        "finalmente consegui", "me saí bem", "tirei nota boa",
-        "fui aprovado", "fui aprovada",
-        # surpresas / novidades
-        "tenho uma surpresa", "tenho surpresa", "surpresa pra vocês",
-        "tenho algo pra vocês", "trouxe algo", "olha o que eu trouxe",
-        "preparei algo", "vim com uma surpresa",
-        "que novidade", "novidade", "tenho uma novidade",
-        "vou contar uma coisa", "adivinha", "adivinhem",
-        # estados físicos
-        "com fome", "tô com fome", "to com fome", "fominha",
-        "morri de fome", "tô morrendo de fome",
-        "com sono", "tô com sono", "to com sono", "que sono",
-        "to morrendo de sono", "tô morrendo de sono", "cansado", "cansada",
-        "tô com calor", "to com calor", "que calor", "tô morrendo de calor",
-        "tô com frio", "to com frio", "que frio", "tô morrendo de frio",
-        "não consigo dormir", "nao consigo dormir", "insônia", "insonia",
-        "acordado de madrugada", "acordada de madrugada",
-        # saudade / entediado
-        "saudade", "com saudade", "que saudade", "tô com saudade",
-        "entediado", "entediada", "que tédio", "tô entediado",
-        "to entediado", "to entediada", "tô entediada", "sem graça", "bored",
-        # chegadas / saídas / movimentos
-        "voltei", "cheguei", "to em casa", "tô em casa", "cheguei em casa",
-        "vou sair", "vou pra rua", "vou sair agora", "saindo",
-        "tô aqui", "to aqui", "apareci", "aparecendo", "to por aqui", "tô por aqui",
-        "voltei gatos", "voltei gatinhos", "tchau gatos", "tchau gatinhos",
-        "até gatos", "ate gatos", "até gatinhos", "ate gatinhos",
-        "bora", "vai lá", "vamos lá", "bora lá", "bora bora",
-        "vou dormir", "vou deitar", "hora de dormir", "vou descansar",
-        "vou tirar uma soneca", "acabei de acordar", "acordei agora",
-        "bom trabalho", "bom estudo", "vou trabalhar", "vou estudar",
-        "hora de trabalhar", "hora de estudar",
-        # expressões / gírias sem nome
-        "eita", "uai", "oxe", "vixi", "vixe", "slk", "seloco", "se loco",
-        "q isso", "que isso", "caramba", "nossa", "que susto",
-        "awn", "aww", "que fofo", "que fofura", "que lindo", "que bonitinho",
-        "que gracinha",
-        # perguntas existenciais / filosóficas genéricas
-        "qual o sentido da vida", "sentido da vida", "para que existimos",
-        # agradecimentos sem nome
-        "obrigado gatos", "obrigada gatos", "valeu gatos",
-        "obrigado gatinhos", "obrigada gatinhos",
-    ]
-    _OI_EXACT = {"oi", "oii", "oiii", "oiiii", "oiiiii", "oiiiiii", "oiiiiiiii",
-                 "eae", "e ai", "e aí", "salve"}
-    tem_gatilho = any(g in content for g in _GATILHOS_SEM_NOME) or content.strip().rstrip("!? ") in _OI_EXACT
+    # ── Quando o bot responde ───────────────────────────────────────────────
+    # SEM palavras-gatilho soltas (nada de "tô triste", "oi", "saudade", etc.).
+    # Só responde se falarem DIRETAMENTE com eles:
+    #   1) marcando o bot (@Aeon & Celestia), com ou sem texto junto
+    #   2) citando o nome: "aeon", "celestia" (ou "kitsura")
+    #   3) respondendo (reply) a uma mensagem do próprio bot
+    _ref_msg = message.reference.resolved if message.reference is not None else None
+    resp_ao_bot = isinstance(_ref_msg, discord.Message) and _ref_msg.author.id == bot.user.id
 
-    # Só responde se: @ puro OU texto tem "aeon"/"celestia" OU tem gatilho sem nome
-    fala_bot = mencao_pura or tem_nome or tem_gatilho
+    fala_bot = mention_ok or tem_nome or resp_ao_bot
 
     # ════════════════════════════════════════════════════════════════
     # SISTEMA DE TRADUÇÃO — Cargo Translate
@@ -5356,8 +5275,7 @@ async def on_message(message: discord.Message):
         return await message.channel.send(random.choice(respostas_celestia))
 
     # Menção ao bot ou ambos os nomes — duo responde
-    # (não dispara se a mensagem já é um gatilho de saudção/check-in)
-    if (mention_ok or (ambos_nome and len(content) < 30)) and not tem_gatilho:
+    if mention_ok or (ambos_nome and len(content) < 30):
         respostas_duo = [
             "🌑 **Aeon:** *abre um olho* ...me chamou. 🖤\n🌟 **Celestia:** OI OI OI!! 🤍✨ Fala!!",
             "🌟 **Celestia:** AAAAAA nos chamaram!! 🌟🤍 O que foi??\n🌑 **Aeon:** ...estamos aqui. 🖤",

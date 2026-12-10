@@ -1830,7 +1830,7 @@ async def _log_mensagem_apagada(
 # nenhum deles. Os logs de call e de chat continuam nos canais deles.
 # ══════════════════════════════════════════════════════════════════════
 
-CANAL_AUDITORIA_ID = 1554532119865200670   # canal dos logs de auditoria
+CANAL_AUDITORIA_ID = 1580715493395005590   # canal dos logs de auditoria
 
 COR_AUD_CRIADO   = 0x57F287   # verde — criado / desbanido / cargo dado
 COR_AUD_APAGADO  = 0xED4245   # vermelho — apagado / cargo tirado
@@ -20554,7 +20554,7 @@ async def _encerrar_cidade_dorme_bot(jogo: JogoCidadeDorme, vencedor: str):
 
 # ══════════════════════════════════════════════════════════════════════
 # AUDITORIA DO SERVIDOR — igual ao Audit Log nativo do Discord
-# Registra automaticamente no canal 1533947367647219822: criação, edição e
+# Registra automaticamente no canal 1580715493395005590: criação, edição e
 # remoção de canais (inclusive calls), cargos, banimentos/kicks, timeouts,
 # apelidos, cargos de membros, emojis e alterações nas configurações do
 # servidor. Sempre que possível, identifica quem fez a ação consultando o
@@ -20566,7 +20566,7 @@ async def _encerrar_cidade_dorme_bot(jogo: JogoCidadeDorme, vencedor: str):
 # campo de responsável.
 # ══════════════════════════════════════════════════════════════════════
 
-CANAL_AUDITORIA_ID = 1533947367647219822  # canal onde a auditoria geral é postada
+CANAL_AUDITORIA_ID = 1580715493395005590  # canal onde a auditoria geral é postada
 
 _AUD_VERDE   = 0x57F287
 _AUD_VERMELHO = 0xED4245
